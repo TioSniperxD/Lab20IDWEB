@@ -12,3 +12,5 @@ salud=int(input("Ingresa tu descuento por salud en %: "))
 salario_neto=salario_base + (horas_extra * pago_hora_extra) + bono - (salario_base * afp/100) - (salario_base * salud/100)
 
 print("Salario bruto: ",salario_base,"Descuentos totales: ", ((salario_base * afp/100) + (salario_base * salud/100)), "Salario neto: ", salario_neto)
+
+

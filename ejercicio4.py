@@ -24,7 +24,6 @@ def calculadora_impuestos():
     print("Calculadora de Impuestos")
     while True:
         try:
-            # Entrada
             ingreso_mensual = float(input("\nIngrese el sueldo mensual (0 para salir): "))
             
             if ingreso_mensual == 0:
@@ -37,18 +36,16 @@ def calculadora_impuestos():
             print(f"{'Rango del Tramo':<30} | {'Tasa':<5} | {'Impuesto'}")
             print("-" * 50)
             
-            # --- CORRECCIÓN: Puntos en lugar de comas ---
             tramos = [
                 (20000, 0.0),       
-                (50000, 0.10),      # <--- 0.10 (PUNTO)
-                (100000, 0.20),     # <--- 0.20 (PUNTO)
-                (float('inf'), 0.30)# <--- 0.30 (PUNTO)
+                (50000, 0.10),      
+                (100000, 0.20),     
+                (float('inf'), 0.30)
             ]
             
             impuesto_total = 0
             limite_anterior = 0
 
-            # Bucle de cálculo
             for limite_superior, tasa in tramos:
                 if ingreso_anual <= limite_anterior:
                     break
@@ -61,12 +58,10 @@ def calculadora_impuestos():
 
                 rango_str = f"De {limite_anterior:,.0f} a {techo_calculo:,.0f}"
 
-                # Imprimir fila
                 print(f"{rango_str:<30} | {tasa*100:>3.0f}%  | {impuesto_fragmento:,.2f}")
                 
                 limite_anterior = limite_superior
 
-            # Resultados finales
             if ingreso_anual > 0:
                 tasa_efectiva = (impuesto_total / ingreso_anual) * 100
             else:
